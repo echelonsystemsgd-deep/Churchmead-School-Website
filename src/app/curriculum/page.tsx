@@ -3,17 +3,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CurriculumExplorerClient } from "@/components/CurriculumExplorerClient";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Curriculum & Sixth Form",
+  title: "KS3, GCSE & A-Level Curriculum Explorer",
   description:
-    "Explore Key Stage 3, GCSE, and Sixth Form A-Level and BTEC Level 3 subjects at Churchmead Church of England School.",
+    "Explore Key Stage 3, GCSE, and Sixth Form A-Level and BTEC Level 3 subjects at Churchmead Church of England School in Datchet, Berkshire.",
   alternates: { canonical: "/curriculum" },
+  openGraph: {
+    title: "KS3, GCSE & A-Level Curriculum Explorer | Churchmead Church of England School, Datchet",
+    description:
+      "Explore Key Stage 3, GCSE, and Sixth Form A-Level and BTEC Level 3 subjects at Churchmead Church of England School in Datchet, Berkshire.",
+    url: "/curriculum",
+  },
 };
 
 export default function CurriculumPage() {
   return (
     <div className="bg-parchment">
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: "Curriculum", path: "/curriculum" }])} />
       <section className="border-b border-hairline bg-navy py-12 text-parchment md:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">

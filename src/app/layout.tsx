@@ -5,6 +5,7 @@ import { SiteProvider } from "@/components/SiteProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileActionBar } from "@/components/MobileActionBar";
+import { JsonLd, SCHOOL_ORGANIZATION_JSONLD } from "@/components/JsonLd";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -20,16 +21,36 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://churchmead.org";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://churchmead.org"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Churchmead Church of England School | Datchet, Berkshire",
-    template: "%s | Churchmead Church of England School",
+    default:
+      "Churchmead Church of England School | Secondary School & Sixth Form in Datchet, Berkshire",
+    template: "%s | Churchmead Church of England School, Datchet",
   },
   description:
-    "Churchmead Church of England School in Datchet, Berkshire. Life in all its fullness (John 10:10). Year 7 and Sixth Form admissions, 2026/27 term dates, curriculum, safeguarding, and parent services.",
+    "Churchmead Church of England School in Datchet, Berkshire. Secondary education and Sixth Form rooted in Courage, Compassion and Commitment. Call 01753 211330.",
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_GB",
+    url: SITE_URL,
+    siteName: "Churchmead Church of England School",
+    title:
+      "Churchmead Church of England School | Secondary School & Sixth Form in Datchet, Berkshire",
+    description:
+      "Churchmead Church of England School in Datchet, Berkshire. Secondary education and Sixth Form rooted in Courage, Compassion and Commitment. Call 01753 211330.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Churchmead Church of England School | Secondary School & Sixth Form in Datchet, Berkshire",
+    description:
+      "Churchmead Church of England School in Datchet, Berkshire. Secondary education and Sixth Form rooted in Courage, Compassion and Commitment. Call 01753 211330.",
   },
 };
 
@@ -41,6 +62,7 @@ export default function RootLayout({
   return (
     <html lang="en-GB" className={`${newsreader.variable} ${plusJakarta.variable}`}>
       <body className="min-h-screen bg-parchment text-ink antialiased">
+        <JsonLd data={SCHOOL_ORGANIZATION_JSONLD} />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

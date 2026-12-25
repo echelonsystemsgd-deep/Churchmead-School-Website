@@ -155,7 +155,7 @@ export function HomeHeroDock() {
                 <ArrowRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
               </Link>
               <Link
-                href="/curriculum?stage=Sixth+Form"
+                href="/sixth-form"
                 className="flex min-h-[48px] items-center justify-between border border-hairline bg-parchment px-3.5 text-sm font-semibold text-navy transition-colors hover:border-navy hover:bg-white"
               >
                 <span>Explore Sixth Form</span>

@@ -3,17 +3,25 @@ import { Phone, Mail, MapPin, ShieldAlert } from "lucide-react";
 import Link from "next/link";
 import { KEY_STAFF, SCHOOL_INFO } from "@/data/school";
 import { ContactFormClient } from "@/components/ContactFormClient";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Contact Churchmead School",
+  title: "Contact Us — Priory Way, Datchet, Berkshire SL3 9JQ",
   description:
-    "Contact Churchmead Church of England School in Datchet, Berkshire (SL3 9JQ). Telephone 01753 211330, email office@churchmead.org, key staff directory, and online enquiry form.",
+    "Contact Churchmead Church of England School, Priory Way, Datchet, Berkshire SL3 9JQ. Call 01753 211330, email office@churchmead.org, or message reception.",
   alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact Churchmead School | Datchet, Berkshire SL3 9JQ",
+    description:
+      "Contact Churchmead Church of England School, Priory Way, Datchet, Berkshire SL3 9JQ. Call 01753 211330 or email office@churchmead.org.",
+    url: "/contact",
+  },
 };
 
 export default function ContactPage() {
   return (
     <div className="bg-parchment">
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: "Contact", path: "/contact" }])} />
       <section className="border-b border-hairline bg-navy py-12 text-parchment md:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold tracking-widest text-gold-crest uppercase">

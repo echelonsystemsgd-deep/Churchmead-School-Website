@@ -3,17 +3,81 @@ import Image from "next/image";
 import { ExternalLink, Mail, Phone, Shirt, Check } from "lucide-react";
 import { SCHOOL_INFO, UNIFORM_SUMMARY } from "@/data/school";
 import { TourBookingWidget } from "@/components/TourBookingWidget";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Admissions, School Tours & Uniform",
+  title: "Year 7 & Sixth Form Admissions, Tours & Uniform",
   description:
-    "Apply for one of 120 Year 7 places via RBWM or Slough (closing date 31 October), book a Year 7 or Sixth Form tour, and check Churchmead School uniform rules.",
+    "Apply for 120 Year 7 places at Churchmead School via RBWM or Slough (closing date 31 October), book an Open Evening or tour, and view uniform guidance.",
   alternates: { canonical: "/admissions" },
+  openGraph: {
+    title: "Year 7 & Sixth Form Admissions, Tours & Uniform | Churchmead Church of England School, Datchet",
+    description:
+      "Apply for 120 Year 7 places at Churchmead School via RBWM or Slough (closing date 31 October), book an Open Evening or tour, and view uniform guidance.",
+    url: "/admissions",
+  },
 };
+
+const OPEN_EVENING_EVENTS_JSONLD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: "Churchmead School Year 7 Prospective Family Tour",
+    startDate: "2027-01-14T09:15:00+00:00",
+    endDate: "2027-01-14T10:30:00+00:00",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventStatus: "https://schema.org/EventScheduled",
+    location: {
+      "@type": "Place",
+      name: "Churchmead Church of England School",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Priory Way",
+        addressLocality: "Datchet",
+        addressRegion: "Berkshire",
+        postalCode: "SL3 9JQ",
+        addressCountry: "GB",
+      },
+    },
+    organizer: {
+      "@type": "School",
+      name: "Churchmead Church of England School",
+      url: "https://churchmead.org",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: "Churchmead Sixth Form Showcase & Tour",
+    startDate: "2027-01-21T16:30:00+00:00",
+    endDate: "2027-01-21T18:00:00+00:00",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventStatus: "https://schema.org/EventScheduled",
+    location: {
+      "@type": "Place",
+      name: "Churchmead Church of England School",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Priory Way",
+        addressLocality: "Datchet",
+        addressRegion: "Berkshire",
+        postalCode: "SL3 9JQ",
+        addressCountry: "GB",
+      },
+    },
+    organizer: {
+      "@type": "School",
+      name: "Churchmead Church of England School",
+      url: "https://churchmead.org",
+    },
+  },
+];
 
 export default function AdmissionsPage() {
   return (
     <div className="bg-parchment">
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: "Admissions", path: "/admissions" }])} />
+      <JsonLd data={OPEN_EVENING_EVENTS_JSONLD} />
       {/* Page Header */}
       <section className="border-b border-hairline bg-navy py-12 text-parchment md:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -2,17 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ShieldAlert, Phone, Mail, ArrowRight } from "lucide-react";
 import { CRISIS_HELPLINES, SAFEGUARDING_TEAM, SCHOOL_INFO } from "@/data/school";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Safeguarding & Child Protection",
+  title: "Safeguarding & Child Protection (DSL R Jenkins)",
   description:
-    "Report a safeguarding concern at Churchmead Church of England School. Designated Safeguarding Lead Miss Rachel Jenkins, 01753 211330, safeguard@churchmead.org.",
+    "Report a safeguarding concern at Churchmead Church of England School. Designated Safeguarding Lead Miss Rachel Jenkins, urgent contact 01753 211330, safeguard@churchmead.org.",
   alternates: { canonical: "/safeguarding" },
+  openGraph: {
+    title: "Safeguarding & Child Protection | Churchmead Church of England School, Datchet",
+    description:
+      "Report a safeguarding concern at Churchmead Church of England School. Designated Safeguarding Lead Miss Rachel Jenkins, urgent contact 01753 211330.",
+    url: "/safeguarding",
+  },
 };
 
 export default function SafeguardingPage() {
   return (
     <div className="bg-parchment">
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: "Safeguarding", path: "/safeguarding" }])} />
       {/* Urgent Header */}
       <section className="border-b-4 border-crimson bg-navy py-12 text-parchment md:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

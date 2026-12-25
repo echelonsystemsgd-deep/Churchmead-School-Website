@@ -2,17 +2,30 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { AbsenceReporterForm } from "@/components/AbsenceReporterForm";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Report Morning Absence",
   description:
     "Report a student absence at Churchmead Church of England School before 8:30am online or by calling 01753 211330.",
   alternates: { canonical: "/parents/report-absence" },
+  openGraph: {
+    title: "Report Morning Absence | Churchmead Church of England School, Datchet",
+    description:
+      "Report a student absence at Churchmead Church of England School before 8:30am online or by calling 01753 211330.",
+    url: "/parents/report-absence",
+  },
 };
 
 export default function ReportAbsencePage() {
   return (
     <div className="bg-parchment py-10 md:py-16">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Parents", path: "/parents" },
+          { name: "Report Absence", path: "/parents/report-absence" },
+        ])}
+      />
       <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/"

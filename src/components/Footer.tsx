@@ -63,8 +63,10 @@ export function Footer() {
             <ul className="mt-4 space-y-1 text-sm">
               {[
                 { label: "Admissions & Uniform", href: "/admissions" },
+                { label: "Sixth Form", href: "/sixth-form" },
+                { label: "Parents & Carers Hub", href: "/parents" },
                 { label: "Term Dates 2026/27", href: "/term-dates" },
-                { label: "Curriculum & Sixth Form", href: "/curriculum" },
+                { label: "Curriculum Explorer", href: "/curriculum" },
                 { label: "Report Morning Absence", href: "/parents/report-absence" },
                 { label: "Facilities Hire", href: "/facilities-hire" },
               ].map((link) => (

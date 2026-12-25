@@ -1,18 +1,51 @@
 import type { Metadata } from "next";
 import { Clock } from "lucide-react";
-import { SCHOOL_DAY_TIMINGS, TERM_DATES_2026_27 } from "@/data/school";
+import { SCHOOL_DAY_TIMINGS, SCHOOL_EVENTS_2027, TERM_DATES_2026_27 } from "@/data/school";
 import { TermCalendarClient } from "@/components/TermCalendarClient";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Term Dates 2026/27 & School Calendar",
+  title: "Term Dates 2026–2027 & School Events Calendar",
   description:
-    "Official 2026/2027 term dates, holiday schedule, filterable trips and exam calendar with .ics export, and times of the school day at Churchmead School.",
+    "Official 2026–2027 term dates, holiday schedule, filterable trips and exam calendar with .ics sync, and school day timings at Churchmead School, Datchet.",
   alternates: { canonical: "/term-dates" },
+  openGraph: {
+    title: "Term Dates 2026–2027 & School Events Calendar | Churchmead Church of England School, Datchet",
+    description:
+      "Official 2026–2027 term dates, holiday schedule, filterable trips and exam calendar with .ics sync, and school day timings at Churchmead School, Datchet.",
+    url: "/term-dates",
+  },
 };
+
+function toIsoDate(yyyymmdd: string): string {
+  return `${yyyymmdd.slice(0, 4)}-${yyyymmdd.slice(4, 6)}-${yyyymmdd.slice(6, 8)}`;
+}
+
+const TERM_EVENTS_JSONLD = SCHOOL_EVENTS_2027.slice(0, 6).map((ev) => ({
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: ev.title,
+  startDate: toIsoDate(ev.startDate),
+  endDate: toIsoDate(ev.endDate),
+  description: ev.summary,
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  eventStatus: "https://schema.org/EventScheduled",
+  location: {
+    "@type": "Place",
+    name: ev.location,
+  },
+  organizer: {
+    "@type": "School",
+    name: "Churchmead Church of England School",
+    url: "https://churchmead.org",
+  },
+}));
 
 export default function TermDatesPage() {
   return (
     <div className="bg-parchment">
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: "Term Dates", path: "/term-dates" }])} />
+      <JsonLd data={TERM_EVENTS_JSONLD} />
       <section className="border-b border-hairline bg-navy py-12 text-parchment md:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold tracking-widest text-gold-crest uppercase">
