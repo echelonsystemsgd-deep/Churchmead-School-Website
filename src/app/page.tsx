@@ -208,10 +208,10 @@ export default function HomePage() {
               </h2>
             </div>
             <Link
-              href="/term-dates"
+              href="/news"
               className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-navy underline decoration-hairline underline-offset-4 hover:decoration-navy"
             >
-              <span>View school calendar</span>
+              <span>All school news</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

@@ -383,36 +383,74 @@ export const SCHOOL_EVENTS_2027: SchoolEvent[] = [
   },
 ];
 
-export const LATEST_NEWS = [
+export interface NewsArticle {
+  id: string;
+  slug: string;
+  date: string;
+  isoDate: string;
+  category: "School Notice" | "Community" | "Families";
+  title: string;
+  summary: string;
+  body: string[];
+  image: string;
+  imageAlt: string;
+  href: string;
+}
+
+export const LATEST_NEWS: NewsArticle[] = [
   {
     id: "end-of-term-dec-2026",
+    slug: "end-of-term-arrangements-december-2026",
     date: "18 December 2026",
+    isoDate: "2026-12-18",
+    category: "School Notice",
     title: "End of Term Arrangements and Return to School",
     summary:
       "Term 2 concluded with an early 12:15pm finish. All year groups return for Term 3 on Monday 4 January 2027 at 8:20am.",
+    body: [
+      "Term 2 finished early at 12:15pm on Friday 18 December 2026. Dedicated school buses serving Iver, Langley, Colnbrook, and Wraysbury Village (Number 14 Coppermill Road route) operated early collections at 12:15pm.",
+      "Where public services on the Main Wraysbury (Number 10) and Slough (Number 5) routes were unable to collect early, families were invited to contact the school office so our school minibus could assist with getting students safely to their usual stops.",
+      "All year groups return to school for Term 3 on Monday 4 January 2027. Students should arrive on site by 8:20am ready for 8:30am Tutor Time and Registration in full school uniform.",
+    ],
     image: "/images/news-end-of-term.jpg",
     imageAlt: "Notice graphic for Churchmead School end of term arrangements",
-    href: "/term-dates",
+    href: "/news/end-of-term-arrangements-december-2026",
   },
   {
     id: "christmas-jumper-daisys-dream",
+    slug: "christmas-jumper-day-for-daisys-dream",
     date: "18 December 2026",
+    isoDate: "2026-12-18",
+    category: "Community",
     title: "Christmas Jumper Day in Support of Daisy's Dream",
     summary:
       "Students and staff came together across the school to raise funds for Daisy's Dream, supporting local bereaved children and families.",
+    body: [
+      "Thank you to every student, parent, carer, and member of staff who took part in our December Christmas Jumper Day and Eco Club and EBE Baking Club lunchtime bake sales.",
+      "Donations raised through Arbor Pay and school collections went toward Daisy's Dream and Save the Children, reflecting our daily school value of Compassion in practical support for local families across Berkshire.",
+      "Alongside our charity fundraising, students and families also gathered at St Mary's Church in Datchet for our annual Christmas services.",
+    ],
     image: "/images/news-daisys-dream.jpg",
     imageAlt: "Daisy's Dream charity poster for Churchmead Christmas Jumper Day",
-    href: "/safeguarding",
+    href: "/news/christmas-jumper-day-for-daisys-dream",
   },
   {
     id: "free-christmas-clubs",
+    slug: "free-holiday-clubs-targeted-free-school-meals",
     date: "18 December 2026",
+    isoDate: "2026-12-18",
+    category: "Families",
     title: "Free Holiday Clubs for Families Receiving Targeted Free School Meals",
     summary:
       "Details of local holiday activities and food provision available to eligible families over the winter break.",
+    body: [
+      "Families whose children receive targeted Free School Meals can access funded Holiday Activities and Food (HAF) clubs across Berkshire during school holidays.",
+      "Sessions provide supervised sports, creative workshops, and a nutritious meal at no cost to eligible households.",
+      "If you would like confidential advice on Free School Meals eligibility or local family support, please contact our school office on 01753 211330 or email office@churchmead.org.",
+    ],
     image: "/images/news-christmas-clubs.jpg",
     imageAlt: "Information banner for free holiday clubs for eligible families",
-    href: "/contact",
+    href: "/news/free-holiday-clubs-targeted-free-school-meals",
   },
 ];
 

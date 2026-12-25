@@ -18,10 +18,13 @@ const PRIMARY_NAV_LINKS = [
 ];
 
 const MOBILE_ALL_LINKS = [
+  { label: "Our School & Facilities", href: "/our-school" },
   { label: "Admissions & Uniform", href: "/admissions" },
   { label: "Sixth Form", href: "/sixth-form" },
   { label: "Curriculum Explorer", href: "/curriculum" },
+  { label: "Pastoral, Wellbeing & Dining", href: "/pastoral" },
   { label: "Term Dates 2026/27", href: "/term-dates" },
+  { label: "School News", href: "/news" },
   { label: "Parents & Carers Hub", href: "/parents" },
   { label: "Report Morning Absence", href: "/parents/report-absence" },
   { label: "Facilities Hire", href: "/facilities-hire" },
@@ -48,12 +51,24 @@ export function Header() {
               <Phone className="h-3.5 w-3.5 text-gold-crest" aria-hidden="true" />
               <span>{SCHOOL_INFO.phoneDisplay}</span>
             </a>
-            <a
-              href={SCHOOL_INFO.emailHref}
-              className="hidden min-h-[44px] items-center whitespace-nowrap text-parchment/85 hover:text-white sm:inline-flex"
+            <Link
+              href="/our-school"
+              className="hidden min-h-[44px] items-center whitespace-nowrap text-parchment/85 hover:text-white md:inline-flex"
             >
-              {SCHOOL_INFO.email}
-            </a>
+              Our School
+            </Link>
+            <Link
+              href="/pastoral"
+              className="hidden min-h-[44px] items-center whitespace-nowrap text-parchment/85 hover:text-white xl:inline-flex"
+            >
+              Pastoral &amp; Dining
+            </Link>
+            <Link
+              href="/news"
+              className="hidden min-h-[44px] items-center whitespace-nowrap text-parchment/85 hover:text-white xl:inline-flex"
+            >
+              News
+            </Link>
             <Link
               href="/safeguarding"
               className="hidden min-h-[44px] items-center gap-1.5 whitespace-nowrap font-semibold text-white hover:text-gold-crest md:inline-flex"

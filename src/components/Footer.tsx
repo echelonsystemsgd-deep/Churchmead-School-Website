@@ -62,12 +62,14 @@ export function Footer() {
             </h2>
             <ul className="mt-4 space-y-1 text-sm">
               {[
+                { label: "Our School & Facilities", href: "/our-school" },
                 { label: "Admissions & Uniform", href: "/admissions" },
                 { label: "Sixth Form", href: "/sixth-form" },
+                { label: "Pastoral, Wellbeing & Dining", href: "/pastoral" },
                 { label: "Parents & Carers Hub", href: "/parents" },
                 { label: "Term Dates 2026/27", href: "/term-dates" },
+                { label: "School News", href: "/news" },
                 { label: "Curriculum Explorer", href: "/curriculum" },
-                { label: "Report Morning Absence", href: "/parents/report-absence" },
                 { label: "Facilities Hire", href: "/facilities-hire" },
               ].map((link) => (
                 <li key={link.href}>
