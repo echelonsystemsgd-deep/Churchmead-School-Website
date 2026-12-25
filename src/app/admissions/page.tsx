@@ -4,6 +4,7 @@ import { ExternalLink, Mail, Phone, Shirt, Check } from "lucide-react";
 import { SCHOOL_INFO, UNIFORM_SUMMARY } from "@/data/school";
 import { TourBookingWidget } from "@/components/TourBookingWidget";
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
+import { GOOGLE_MAPS_DIRECTIONS_URL } from "@/components/SchoolLocationMap";
 
 export const metadata: Metadata = {
   title: "Year 7 & Sixth Form Admissions, Tours & Uniform",
@@ -155,6 +156,15 @@ export default function AdmissionsPage() {
                 >
                   <Phone className="h-4 w-4 text-emerald-crest" aria-hidden="true" />
                   <span>{SCHOOL_INFO.phoneDisplay}</span>
+                </a>
+                <a
+                  href={GOOGLE_MAPS_DIRECTIONS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-[44px] items-center gap-2 text-navy underline decoration-hairline underline-offset-4 hover:decoration-navy"
+                >
+                  <ExternalLink className="h-4 w-4 text-gold-crest" aria-hidden="true" />
+                  <span>Get Directions (Priory Way, Datchet, SL3 9JQ)</span>
                 </a>
               </div>
             </div>

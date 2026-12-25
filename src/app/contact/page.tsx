@@ -4,6 +4,7 @@ import Link from "next/link";
 import { KEY_STAFF, SCHOOL_INFO } from "@/data/school";
 import { ContactFormClient } from "@/components/ContactFormClient";
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
+import { SchoolLocationMap } from "@/components/SchoolLocationMap";
 
 export const metadata: Metadata = {
   title: "Contact Us — Priory Way, Datchet, Berkshire SL3 9JQ",
@@ -101,6 +102,9 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      {/* Live Interactive Google Map */}
+      <SchoolLocationMap />
 
       {/* Verified Key Staff Directory */}
       <section id="key-staff" className="bg-stone-warm/65 py-12 md:py-16">
