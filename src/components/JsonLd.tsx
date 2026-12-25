@@ -1,4 +1,5 @@
 import React from "react";
+import { getSiteUrl } from "@/lib/site-url";
 
 export function JsonLd({ data }: { data: Record<string, unknown> | Record<string, unknown>[] }) {
   return (
@@ -9,7 +10,7 @@ export function JsonLd({ data }: { data: Record<string, unknown> | Record<string
   );
 }
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://churchmead.org";
+const SITE_URL = getSiteUrl();
 
 export function buildBreadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {

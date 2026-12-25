@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileActionBar } from "@/components/MobileActionBar";
 import { JsonLd, SCHOOL_ORGANIZATION_JSONLD } from "@/components/JsonLd";
+import { getSiteUrl } from "@/lib/site-url";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -21,7 +22,7 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://churchmead.org";
+const SITE_URL = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -32,6 +33,11 @@ export const metadata: Metadata = {
   },
   description:
     "Churchmead Church of England School in Datchet, Berkshire. Secondary education and Sixth Form rooted in Courage, Compassion and Commitment. Call 01753 211330.",
+  icons: {
+    icon: [{ url: "/images/churchmead-crest.png", type: "image/png" }],
+    apple: [{ url: "/images/churchmead-crest.png", type: "image/png" }],
+    shortcut: ["/images/churchmead-crest.png"],
+  },
   alternates: {
     canonical: "/",
   },
