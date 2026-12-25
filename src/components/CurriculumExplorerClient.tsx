@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { Search, ChevronRight, X } from "lucide-react";
 import { CURRICULUM_SUBJECTS, type SubjectItem } from "@/data/school";
+import { useModalLock } from "@/lib/useModalLock";
 
 const STAGES = ["All", "KS3", "GCSE", "Sixth Form"] as const;
 const FACULTIES = [
@@ -18,6 +19,8 @@ export function CurriculumExplorerClient() {
   const [faculty, setFaculty] = useState<(typeof FACULTIES)[number]>("All Faculties");
   const [search, setSearch] = useState("");
   const [selectedSubject, setSelectedSubject] = useState<SubjectItem | null>(null);
+
+  useModalLock(Boolean(selectedSubject));
 
   const filtered = useMemo(() => {
     return CURRICULUM_SUBJECTS.filter((sub) => {

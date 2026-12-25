@@ -22,14 +22,14 @@ export function QuickActionModals({
     <>
       {absenceOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-navy/65 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden overscroll-contain bg-navy/70 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="absence-modal-title"
           onClick={onCloseAbsence}
         >
           <div
-            className="max-h-[90vh] w-full max-w-lg overflow-y-auto border border-hairline bg-white shadow-2xl"
+            className="max-h-[90vh] w-full max-w-lg overflow-y-auto overscroll-contain border border-hairline bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-hairline bg-navy px-5 py-4 text-white">
@@ -54,14 +54,14 @@ export function QuickActionModals({
 
       {tourOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-navy/65 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden overscroll-contain bg-navy/70 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="tour-modal-title"
           onClick={onCloseTour}
         >
           <div
-            className="max-h-[90vh] w-full max-w-xl overflow-y-auto border border-hairline bg-white shadow-2xl"
+            className="max-h-[90vh] w-full max-w-xl overflow-y-auto overscroll-contain border border-hairline bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-hairline bg-navy px-5 py-4 text-white">

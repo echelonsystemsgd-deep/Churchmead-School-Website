@@ -37,14 +37,14 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-navy/65 p-4 pt-12 sm:pt-20"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-hidden overscroll-contain bg-navy/70 p-4 pt-12 backdrop-blur-[2px] sm:pt-20"
       role="dialog"
       aria-modal="true"
       aria-labelledby="search-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl border border-hairline bg-parchment shadow-2xl"
+        className="w-full max-w-2xl overscroll-contain border border-hairline bg-parchment shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-hairline bg-white px-4 py-3">

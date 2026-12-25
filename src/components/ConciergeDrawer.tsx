@@ -110,14 +110,14 @@ export function ConciergeDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-navy/60"
+      className="fixed inset-0 z-50 flex justify-end overflow-hidden overscroll-contain bg-navy/65 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="concierge-title"
       onClick={onClose}
     >
       <div
-        className="flex h-full w-full max-w-md flex-col bg-parchment shadow-2xl"
+        className="flex h-full w-full max-w-md flex-col overscroll-contain bg-parchment shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

@@ -4,7 +4,36 @@ import Image from "next/image";
 import { ArrowRight, ShieldCheck, Building2, Phone } from "lucide-react";
 import { HomeHeroDock } from "@/components/HomeHeroDock";
 import { HomeEventsStrip } from "@/components/HomeEventsStrip";
+import { HeadteacherLetterToggle } from "@/components/HeadteacherLetterToggle";
 import { LATEST_NEWS, SCHOOL_INFO } from "@/data/school";
+
+const CAMPUS_LIFE_PHOTOS = [
+  {
+    src: "/images/hero-campus-1.jpg",
+    alt: "Churchmead student wearing safety goggles working in the Design Technology workshop",
+    caption: "Design Technology & Engineering",
+  },
+  {
+    src: "/images/campus-art-studio.jpg",
+    alt: "Churchmead students creating artwork in the specialist Art studio",
+    caption: "Art & Photography Studios",
+  },
+  {
+    src: "/images/campus-learning-1.jpg",
+    alt: "Two Churchmead students standing beside the Mathematics GCSE curriculum map",
+    caption: "Mathematics & Core Study",
+  },
+  {
+    src: "/images/campus-learning-2.jpg",
+    alt: "Two Year 7 Churchmead students reading novels together in English",
+    caption: "Key Stage 3 English & Reading",
+  },
+  {
+    src: "/images/campus-sixth-form.jpg",
+    alt: "Churchmead students preparing food during a practical Food and Nutrition lesson",
+    caption: "Food & Nutrition Workshops",
+  },
+];
 
 export default function HomePage() {
   return (
@@ -87,6 +116,8 @@ export default function HomePage() {
                 </p>
               </div>
 
+              <HeadteacherLetterToggle />
+
               {/* Verified Facts + Transparent Editable Placeholders */}
               <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-hairline pt-6 sm:grid-cols-4">
                 <div>
@@ -115,6 +146,48 @@ export default function HomePage() {
                 </div>
               </dl>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Life at Churchmead Editorial Photo Strip */}
+      <section className="border-b border-hairline bg-white py-12 md:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-3 border-b border-hairline pb-5 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold tracking-widest text-emerald-crest uppercase">
+                Student Gallery · Datchet Campus
+              </p>
+              <h2 className="mt-1.5 font-serif text-3xl font-semibold text-navy">
+                Life across our classrooms and workshops
+              </h2>
+            </div>
+            <Link
+              href="/curriculum"
+              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-navy underline decoration-hairline underline-offset-4 hover:decoration-navy"
+            >
+              <span>Explore curriculum & Sixth Form</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {CAMPUS_LIFE_PHOTOS.map((photo) => (
+              <figure key={photo.src} className="border border-hairline bg-parchment p-1.5">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-warm">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="px-1.5 pt-2 pb-1 text-xs font-medium text-navy">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>

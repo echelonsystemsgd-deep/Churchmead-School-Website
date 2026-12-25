@@ -4,6 +4,7 @@ import React, { createContext, useContext, useEffect, useState, useCallback } fr
 import { SearchModal } from "@/components/SearchModal";
 import { ConciergeDrawer } from "@/components/ConciergeDrawer";
 import { QuickActionModals } from "@/components/QuickActionModals";
+import { useModalLock } from "@/lib/useModalLock";
 
 interface SiteContextValue {
   openSearch: () => void;
@@ -28,6 +29,9 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   const [conciergePrefill, setConciergePrefill] = useState<string | undefined>(undefined);
   const [absenceOpen, setAbsenceOpen] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
+
+  const anyModalOpen = searchOpen || conciergeOpen || absenceOpen || tourOpen;
+  useModalLock(anyModalOpen);
 
   const openSearch = useCallback(() => setSearchOpen(true), []);
   const openConcierge = useCallback((prefill?: string) => {
@@ -63,7 +67,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
         openTourModal,
       }}
     >
-      {children}
+      <div id="site-shell">{children}</div>
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
       <ConciergeDrawer
         open={conciergeOpen}

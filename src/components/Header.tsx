@@ -8,16 +8,26 @@ import { Menu, X, Search, Phone, ExternalLink, MessageSquare, ShieldAlert } from
 import { SCHOOL_INFO } from "@/data/school";
 import { useSiteUI } from "@/components/SiteProvider";
 
-const NAV_LINKS = [
+const PRIMARY_NAV_LINKS = [
   { label: "Admissions", href: "/admissions" },
   { label: "Sixth Form", href: "/sixth-form" },
-  { label: "Parents", href: "/parents" },
-  { label: "Term Dates", href: "/term-dates" },
   { label: "Curriculum", href: "/curriculum" },
-  { label: "Safeguarding", href: "/safeguarding" },
-  { label: "Policies", href: "/policies" },
-  { label: "Facilities", href: "/facilities-hire" },
+  { label: "Term Dates", href: "/term-dates" },
+  { label: "Parents", href: "/parents" },
   { label: "Contact", href: "/contact" },
+];
+
+const MOBILE_ALL_LINKS = [
+  { label: "Admissions & Uniform", href: "/admissions" },
+  { label: "Sixth Form", href: "/sixth-form" },
+  { label: "Curriculum Explorer", href: "/curriculum" },
+  { label: "Term Dates 2026/27", href: "/term-dates" },
+  { label: "Parents & Carers Hub", href: "/parents" },
+  { label: "Report Morning Absence", href: "/parents/report-absence" },
+  { label: "Facilities Hire", href: "/facilities-hire" },
+  { label: "Safeguarding & DSL", href: "/safeguarding" },
+  { label: "Statutory Policies", href: "/policies" },
+  { label: "Contact & Map", href: "/contact" },
 ];
 
 export function Header() {
@@ -27,13 +37,13 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-hairline bg-parchment/95 backdrop-blur-sm">
-      {/* Top civic utility bar (desktop & tablet) */}
+      {/* Top civic utility bar */}
       <div className="bg-navy text-parchment">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1.5 text-xs sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <a
               href={SCHOOL_INFO.phoneHref}
-              className="inline-flex min-h-[36px] items-center gap-1.5 font-medium text-parchment hover:text-white"
+              className="inline-flex min-h-[36px] items-center gap-1.5 font-semibold text-parchment hover:text-white"
             >
               <Phone className="h-3.5 w-3.5 text-gold-crest" aria-hidden="true" />
               <span>{SCHOOL_INFO.phoneDisplay}</span>
@@ -44,10 +54,27 @@ export function Header() {
             >
               {SCHOOL_INFO.email}
             </a>
-            <span className="hidden text-parchment/60 lg:inline">
-              Priory Way, Datchet, Berkshire, SL3 9JQ
-            </span>
+            <Link
+              href="/safeguarding"
+              className="hidden min-h-[36px] items-center gap-1.5 font-semibold text-white hover:text-gold-crest md:inline-flex"
+            >
+              <ShieldAlert className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
+              <span>Safeguarding</span>
+            </Link>
+            <Link
+              href="/policies"
+              className="hidden min-h-[36px] items-center text-parchment/85 hover:text-white lg:inline-flex"
+            >
+              Policies
+            </Link>
+            <Link
+              href="/facilities-hire"
+              className="hidden min-h-[36px] items-center text-parchment/85 hover:text-white lg:inline-flex"
+            >
+              Facilities Hire
+            </Link>
           </div>
+
           <div className="flex items-center gap-4">
             <a
               href={SCHOOL_INFO.portals.arbor}
@@ -71,40 +98,40 @@ export function Header() {
         </div>
       </div>
 
-      {/* Main navigation bar */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      {/* Main navigation bar — spacious, uncrowded British editorial proportions */}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex min-h-[44px] items-center gap-3 text-left"
+          className="flex min-h-[44px] shrink-0 items-center gap-3.5 text-left"
           aria-label="Churchmead Church of England School home"
         >
           <Image
             src="/images/churchmead-crest.png"
             alt="Churchmead Church of England School crest"
-            width={40}
-            height={40}
-            className="h-10 w-10 shrink-0 object-contain"
+            width={44}
+            height={44}
+            className="h-11 w-11 shrink-0 object-contain"
             priority
           />
           <div className="leading-tight">
-            <span className="block font-serif text-lg font-semibold tracking-tight text-navy sm:text-xl">
+            <span className="block font-serif text-xl font-semibold tracking-tight text-navy sm:text-2xl">
               Churchmead School
             </span>
-            <span className="block text-[11px] font-medium tracking-wide text-ink-muted uppercase">
+            <span className="block text-[11px] font-medium tracking-wider text-ink-muted uppercase">
               Church of England · Datchet
             </span>
           </div>
         </Link>
 
-        {/* Desktop navigation */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-0.5 xl:flex">
-          {NAV_LINKS.map((item) => {
+        {/* Desktop navigation — 6 clean, generously spaced links */}
+        <nav aria-label="Main navigation" className="hidden items-center gap-2 lg:flex">
+          {PRIMARY_NAV_LINKS.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`inline-flex min-h-[44px] items-center whitespace-nowrap px-2.5 text-sm font-medium transition-colors ${
+                className={`inline-flex min-h-[44px] items-center whitespace-nowrap px-3 text-[15px] font-medium transition-colors ${
                   active
                     ? "text-crimson underline decoration-crimson decoration-2 underline-offset-8"
                     : "text-ink hover:text-navy"
@@ -117,17 +144,17 @@ export function Header() {
         </nav>
 
         {/* Right controls */}
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2.5">
           <button
             type="button"
             id="header-search-btn"
             onClick={openSearch}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 whitespace-nowrap border border-hairline bg-white px-3 text-sm font-medium text-ink transition-colors hover:border-navy hover:text-navy"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 whitespace-nowrap border border-hairline bg-white px-3.5 text-sm font-medium text-ink transition-colors hover:border-navy hover:text-navy"
             aria-label="Search site (Cmd+K)"
           >
             <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Search</span>
-            <kbd className="hidden border border-hairline bg-stone-warm px-1.5 py-0.5 font-sans text-[11px] text-ink-muted lg:inline">
+            <kbd className="hidden border border-hairline bg-stone-warm px-1.5 py-0.5 font-sans text-[11px] text-ink-muted xl:inline">
               ⌘K
             </kbd>
           </button>
@@ -136,7 +163,7 @@ export function Header() {
             type="button"
             id="header-concierge-btn"
             onClick={() => openConcierge()}
-            className="hidden min-h-[44px] items-center gap-2 whitespace-nowrap bg-navy px-3.5 text-sm font-medium text-white transition-colors hover:bg-navy-soft sm:inline-flex"
+            className="hidden min-h-[44px] items-center gap-2 whitespace-nowrap bg-navy px-4 text-sm font-medium text-white transition-colors hover:bg-navy-soft sm:inline-flex"
           >
             <MessageSquare className="h-4 w-4 shrink-0 text-gold-crest" aria-hidden="true" />
             <span>School Assistant</span>
@@ -146,7 +173,7 @@ export function Header() {
             type="button"
             id="mobile-menu-toggle"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-hairline bg-white text-navy xl:hidden"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-hairline bg-white text-navy lg:hidden"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -160,10 +187,10 @@ export function Header() {
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-hairline bg-parchment px-4 py-4 xl:hidden"
+          className="max-h-[75vh] overflow-y-auto overscroll-contain border-t border-hairline bg-parchment px-4 py-4 lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-hairline">
-            {NAV_LINKS.map((item) => {
+            {MOBILE_ALL_LINKS.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
@@ -181,13 +208,6 @@ export function Header() {
                 </Link>
               );
             })}
-            <Link
-              href="/parents/report-absence"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-[48px] items-center py-2 text-base font-medium text-navy"
-            >
-              Report Absence
-            </Link>
           </nav>
 
           <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
