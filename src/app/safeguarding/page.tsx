@@ -1,0 +1,143 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ShieldAlert, Phone, Mail, ArrowRight } from "lucide-react";
+import { CRISIS_HELPLINES, SAFEGUARDING_TEAM, SCHOOL_INFO } from "@/data/school";
+
+export const metadata: Metadata = {
+  title: "Safeguarding & Child Protection",
+  description:
+    "Report a safeguarding concern at Churchmead Church of England School. Designated Safeguarding Lead Miss Rachel Jenkins, 01753 211330, safeguard@churchmead.org.",
+  alternates: { canonical: "/safeguarding" },
+};
+
+export default function SafeguardingPage() {
+  return (
+    <div className="bg-parchment">
+      {/* Urgent Header */}
+      <section className="border-b-4 border-crimson bg-navy py-12 text-parchment md:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 text-gold-crest">
+            <ShieldAlert className="h-5 w-5" aria-hidden="true" />
+            <p className="text-xs font-bold tracking-widest uppercase">
+              Statutory Safeguarding Hub
+            </p>
+          </div>
+          <h1 className="mt-2 font-serif text-4xl font-semibold text-white sm:text-5xl">
+            Safeguarding at Churchmead School
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-parchment/85">
+            Every student has the right to feel safe and protected at all times. If you are worried
+            about a child or young person, please contact our Designated Safeguarding Lead
+            immediately.
+          </p>
+
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a
+              href={SCHOOL_INFO.phoneHref}
+              className="inline-flex min-h-[48px] items-center gap-2 bg-crimson px-6 text-sm font-semibold text-white hover:opacity-95"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              <span>Call School: {SCHOOL_INFO.phoneDisplay}</span>
+            </a>
+            <a
+              href={SCHOOL_INFO.safeguardingEmailHref}
+              className="inline-flex min-h-[48px] items-center gap-2 border border-white/40 bg-white/10 px-5 text-sm font-semibold text-white hover:bg-white/20"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>{SCHOOL_INFO.safeguardingEmail}</span>
+            </a>
+            <a
+              href="tel:999"
+              className="inline-flex min-h-[48px] items-center gap-2 border border-white/40 px-5 text-sm font-semibold text-white hover:border-white"
+            >
+              <span>Immediate Danger: Call 999</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Safeguarding Team */}
+      <section className="border-b border-hairline py-12 md:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-serif text-3xl font-semibold text-navy">
+            Designated Safeguarding Team
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm text-ink-muted">
+            Students can speak to any trusted adult in school, their Tutor, Head of Year, or email{" "}
+            <a href={SCHOOL_INFO.safeguardingEmailHref} className="font-semibold text-navy underline">
+              {SCHOOL_INFO.safeguardingEmail}
+            </a>
+            .
+          </p>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {SAFEGUARDING_TEAM.map((person, idx) => (
+              <div
+                key={person.name}
+                className={`border p-5 ${
+                  idx === 0
+                    ? "border-crimson bg-white ring-1 ring-crimson/20"
+                    : "border-hairline bg-white"
+                }`}
+              >
+                {idx === 0 && (
+                  <span className="inline-block bg-crimson px-2 py-0.5 text-[11px] font-bold tracking-wider text-white uppercase">
+                    Lead Contact
+                  </span>
+                )}
+                <h3 className="mt-2 font-serif text-xl font-semibold text-navy">{person.name}</h3>
+                <p className="mt-1 text-sm text-ink-muted">{person.role}</p>
+                <a
+                  href={`mailto:${person.email}`}
+                  className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-navy underline underline-offset-4"
+                >
+                  <Mail className="h-4 w-4 text-crimson" aria-hidden="true" />
+                  <span>{person.email}</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Out of Hours Crisis Helplines */}
+      <section className="border-b border-hairline bg-stone-warm/70 py-12 md:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-serif text-3xl font-semibold text-navy">
+            Out-of-hours & independent support
+          </h2>
+          <p className="mt-2 text-sm text-ink-muted">
+            If a child is at immediate risk outside school hours, call 999 (or 101 for non-emergency
+            police advice).
+          </p>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {CRISIS_HELPLINES.map((line) => (
+              <div key={line.name} className="border border-hairline bg-white p-5">
+                <h3 className="font-serif text-lg font-semibold text-navy">{line.name}</h3>
+                <a
+                  href={line.href}
+                  className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-lg font-bold text-crimson underline-offset-4 hover:underline"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  <span>{line.number}</span>
+                </a>
+                <p className="mt-1 text-sm text-ink-muted">{line.detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8">
+            <Link
+              href="/policies"
+              className="inline-flex min-h-[46px] items-center gap-2 bg-navy px-5 text-sm font-semibold text-white hover:bg-navy-soft"
+            >
+              <span>View Child Protection Policy & KCSIE</span>
+              <ArrowRight className="h-4 w-4 text-gold-crest" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

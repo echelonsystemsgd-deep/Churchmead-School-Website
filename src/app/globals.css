@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0f1c2e;
+  --navy-soft: #1a2d47;
+  --parchment: #faf8f4;
+  --stone: #f2efe9;
+  --stone-deep: #e7e1d6;
+  --hairline: #dcd5c9;
+  --ink: #142030;
+  --ink-muted: #4a5568;
+  --crimson: #a62639;
+  --emerald: #1f6f54;
+  --gold: #c4932b;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-parchment: var(--parchment);
+  --color-stone-warm: var(--stone);
+  --color-stone-deep: var(--stone-deep);
+  --color-hairline: var(--hairline);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-crimson: var(--crimson);
+  --color-emerald-crest: var(--emerald);
+  --color-gold-crest: var(--gold);
+  --font-serif: var(--font-newsreader), Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  background-color: var(--parchment);
+  color: var(--ink);
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Guarantee >= 16px on all form controls to prevent iOS Safari auto-zoom */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+/* Accessible high-contrast focus states */
+:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+/* Skip to content link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--navy);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
