@@ -114,10 +114,10 @@ export function Header() {
       </div>
 
       {/* Main navigation bar — spacious, uncrowded British editorial proportions */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3.5 sm:gap-6 sm:px-6 sm:py-4 lg:px-8">
         <Link
           href="/"
-          className="flex min-h-[44px] shrink-0 items-center gap-3.5 text-left"
+          className="flex min-h-[44px] min-w-0 shrink items-center gap-2.5 text-left sm:shrink-0 sm:gap-3.5"
           aria-label="Churchmead Church of England School home"
         >
           <Image
@@ -125,14 +125,14 @@ export function Header() {
             alt="Churchmead Church of England School crest"
             width={44}
             height={44}
-            className="h-11 w-11 shrink-0 object-contain"
+            className="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11"
             priority
           />
-          <div className="leading-tight">
-            <span className="block whitespace-nowrap font-serif text-xl font-semibold tracking-tight text-navy sm:text-2xl">
+          <div className="min-w-0 leading-tight">
+            <span className="block whitespace-nowrap font-serif text-lg font-semibold tracking-tight text-navy sm:text-2xl">
               Churchmead School
             </span>
-            <span className="block whitespace-nowrap text-[11px] font-medium tracking-wider text-ink-muted uppercase">
+            <span className="block whitespace-nowrap text-[10px] font-medium tracking-wider text-ink-muted uppercase sm:text-[11px]">
               Church of England · Datchet
             </span>
           </div>
