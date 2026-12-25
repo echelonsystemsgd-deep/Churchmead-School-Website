@@ -1006,8 +1006,8 @@ export const GLOBAL_SEARCH_INDEX: SearchIndexItem[] = [
     title: "Job Vacancies & Governor Recruitment",
     category: "Key Staff",
     description: "Teaching, support staff, and governing body opportunities at Churchmead School.",
-    href: "/contact#vacancies",
-    keywords: ["jobs", "vacancies", "careers", "recruitment", "governor vacancies", "work with us"],
+    href: "/vacancies",
+    keywords: ["jobs", "vacancies", "careers", "recruitment", "governor vacancies", "work with us", "hiring"],
   },
   ...SCHOOL_EVENTS_2027.map((ev) => ({
     id: `ev-${ev.id}`,
@@ -1110,7 +1110,7 @@ export const STATUTORY_COMPLIANCE_ITEMS = [
     detail:
       "Statutory Inspection of Anglican and Methodist Schools (SIAMS) evaluating our Church of England vision and Christian distinctiveness. [Editable: link latest SIAMS PDF.]",
     actionLabel: "Request SIAMS Copy",
-    href: "mailto:office@churchmead.org?subject=SIAMS%20Inspection%20Report%20Request",
+    href: "/contact?request=SIAMS+Inspection+Report#enquiry-form",
     external: false,
   },
   {
@@ -1120,7 +1120,7 @@ export const STATUTORY_COMPLIANCE_ITEMS = [
     detail:
       "Annual review of how Pupil Premium funding narrows attainment gaps and funds targeted academic, pastoral, and enrichment support. [Editable: attach current 2026/27 strategy PDF.]",
     actionLabel: "Request Strategy Statement",
-    href: "mailto:office@churchmead.org?subject=Pupil%20Premium%20Strategy%20Request",
+    href: "/contact?request=Pupil+Premium+Strategy+Statement#enquiry-form",
     external: false,
   },
   {
@@ -1139,8 +1139,8 @@ export const STATUTORY_COMPLIANCE_ITEMS = [
     title: "Governing Body & Governor Vacancies",
     detail:
       "Chaired by Mrs D Cranmer. Details of governor attendance, register of business interests, and current parent or community governor vacancies.",
-    actionLabel: "Enquire About Governance",
-    href: "/contact",
+    actionLabel: "Governor Vacancies & Info",
+    href: "/vacancies",
     external: false,
   },
   {
@@ -1150,7 +1150,7 @@ export const STATUTORY_COMPLIANCE_ITEMS = [
     detail:
       "Key academic, pastoral, and community priorities for the 2026/2027 academic year. [Editable: link current priorities summary.]",
     actionLabel: "Request Summary",
-    href: "mailto:office@churchmead.org?subject=School%20Development%20Plan%20Request",
+    href: "/contact?request=School+Development+Plan+Summary#enquiry-form",
     external: false,
   },
 ];

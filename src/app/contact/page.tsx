@@ -100,7 +100,7 @@ export default function ContactPage() {
             </div>
 
             {/* Online Enquiry Form */}
-            <div className="lg:col-span-7">
+            <div id="enquiry-form" className="scroll-mt-28 lg:col-span-7">
               <ContactFormClient />
             </div>
           </div>
@@ -143,10 +143,10 @@ export default function ContactPage() {
           <div className="flex flex-col justify-between gap-6 border border-hairline bg-white p-6 sm:p-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-widest text-emerald-crest uppercase">
-                Work With Us · Recruitment & Governance
+                Work With Us · Recruitment &amp; Governance
               </p>
               <h2 className="mt-1.5 font-serif text-2xl font-semibold text-navy sm:text-3xl">
-                Job Vacancies & Governor Opportunities
+                Job Vacancies &amp; Governor Opportunities
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                 We welcome applications from committed teachers, support staff, and community
@@ -156,12 +156,12 @@ export default function ContactPage() {
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">
-              <a
-                href={`mailto:${SCHOOL_INFO.email}?subject=Job%20Vacancies%20Enquiry`}
+              <Link
+                href="/vacancies"
                 className="inline-flex min-h-[46px] items-center bg-navy px-5 text-sm font-semibold text-white hover:bg-navy-soft"
               >
-                Enquire About Vacancies
-              </a>
+                View Vacancies &amp; Apply
+              </Link>
             </div>
           </div>
         </div>

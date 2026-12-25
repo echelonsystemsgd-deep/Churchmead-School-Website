@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/safeguarding", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/policies", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/facilities-hire", priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/vacancies", priority: 0.8, changeFrequency: "weekly" as const },
     { path: "/contact", priority: 0.85, changeFrequency: "monthly" as const },
   ];
 

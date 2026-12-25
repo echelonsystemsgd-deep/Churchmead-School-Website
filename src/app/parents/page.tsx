@@ -296,12 +296,12 @@ export default function ParentsHubPage() {
                       <p className="text-sm font-semibold text-navy">{nl.issue}</p>
                       <p className="text-xs text-ink-muted">{nl.note}</p>
                     </div>
-                    <a
-                      href={`mailto:${SCHOOL_INFO.email}?subject=${encodeURIComponent(`Copy Request: ${nl.issue}`)}`}
-                      className="inline-flex min-h-[40px] shrink-0 items-center border border-hairline px-3 text-xs font-semibold text-navy hover:border-navy"
+                    <Link
+                      href={`/contact?request=${encodeURIComponent(nl.issue)}#enquiry-form`}
+                      className="inline-flex min-h-[44px] shrink-0 items-center border border-hairline px-3 text-xs font-semibold text-navy hover:border-navy"
                     >
                       Request copy
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

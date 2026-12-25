@@ -109,10 +109,18 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/vacancies"
+                  className="inline-flex min-h-[44px] items-center text-parchment/85 hover:text-white"
+                >
+                  Job Vacancies &amp; Recruitment
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/contact"
                   className="inline-flex min-h-[44px] items-center text-parchment/85 hover:text-white"
                 >
-                  Contact School & Key Staff
+                  Contact School &amp; Key Staff
                 </Link>
               </li>
               <li>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 
 const ENQUIRY_TOPICS = [
@@ -24,6 +24,17 @@ export function ContactFormClient() {
     reference: string;
     topic: string;
   } | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const req = params.get("request");
+    if (req) {
+      setMessage(`Please send me a copy of: ${req}`);
+      if (req.toLowerCase().includes("prospectus")) {
+        setTopic(ENQUIRY_TOPICS[1]);
+      }
+    }
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();

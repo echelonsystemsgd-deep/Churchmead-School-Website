@@ -28,6 +28,7 @@ const MOBILE_ALL_LINKS = [
   { label: "Parents & Carers Hub", href: "/parents" },
   { label: "Report Morning Absence", href: "/parents/report-absence" },
   { label: "Facilities Hire", href: "/facilities-hire" },
+  { label: "Job Vacancies", href: "/vacancies" },
   { label: "Safeguarding & DSL", href: "/safeguarding" },
   { label: "Statutory Policies", href: "/policies" },
   { label: "Contact & Map", href: "/contact" },

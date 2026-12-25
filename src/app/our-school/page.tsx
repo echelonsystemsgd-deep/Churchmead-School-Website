@@ -60,13 +60,13 @@ export default function OurSchoolPage() {
                   <span>Book a School Tour</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <a
-                  href={`mailto:${SCHOOL_INFO.admissionsEmail}?subject=School%20Prospectus%20Request`}
+                <Link
+                  href="/contact?request=Churchmead+School+Prospectus#enquiry-form"
                   className="inline-flex min-h-[46px] items-center gap-2 border border-white/40 px-5 text-sm font-semibold text-white hover:border-white"
                 >
                   <BookOpen className="h-4 w-4 text-gold-crest" aria-hidden="true" />
                   <span>Request Prospectus</span>
-                </a>
+                </Link>
               </div>
             </div>
 
