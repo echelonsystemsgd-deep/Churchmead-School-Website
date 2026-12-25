@@ -6,7 +6,7 @@ import { CheckCircle2 } from "lucide-react";
 const ENQUIRY_TOPICS = [
   "General School Office (Mrs D Clarke)",
   "Admissions & Tours (admissions@churchmead.org)",
-  "Safeguarding & Welfare (Miss R Jenkins, DSL)",
+  "Safeguarding & Welfare (R Jenkins, Assistant Headteacher & DSL)",
   "SEND & Inclusion (Miss A Loach, SENDCo)",
   "Sixth Form Enquiry",
   "Facilities Hire (Heidi David)",

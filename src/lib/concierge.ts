@@ -132,7 +132,7 @@ export function answerSchoolQuery(rawQuery: string): ConciergeResponse {
     return {
       mode: "standard",
       answer:
-        "Churchmead Church of England School is at Priory Way, Datchet, Berkshire, SL3 9JQ. Call 01753 211330 or email office@churchmead.org. Headteacher: Mr C Tomes · Deputy Headteacher: N Reidy · DSL: Miss R Jenkins · SENDCo: Miss A Loach.",
+        "Churchmead Church of England School is at Priory Way, Datchet, Berkshire, SL3 9JQ. Call 01753 211330 or email office@churchmead.org. Headteacher: Mr C Tomes · Deputy Headteacher: N Reidy · Assistant Headteacher & DSL: R Jenkins · SENDCo: Miss A Loach.",
       links: [
         { label: "Contact school", href: "/contact" },
         { label: "Call 01753 211330", href: SCHOOL_INFO.phoneHref },

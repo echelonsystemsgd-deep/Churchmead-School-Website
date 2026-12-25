@@ -94,7 +94,7 @@ export function Footer() {
                   className="inline-flex min-h-[44px] items-center gap-2 font-medium text-white hover:underline"
                 >
                   <ShieldCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-                  <span>Safeguarding & DSL (Miss R Jenkins)</span>
+                  <span>Safeguarding · R Jenkins (Assistant Headteacher &amp; DSL)</span>
                 </Link>
               </li>
               <li>

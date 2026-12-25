@@ -175,8 +175,8 @@ export default function ParentsHubPage() {
                   Safeguarding & Wellbeing
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                  Contact DSL Miss Rachel Jenkins, email safeguard@churchmead.org, or view crisis
-                  helplines.
+                  Contact R Jenkins (Assistant Headteacher &amp; DSL) via office@churchmead.org or
+                  01753 211330, or view crisis helplines.
                 </p>
               </div>
               <span className="mt-4 text-sm font-semibold text-navy underline underline-offset-4">

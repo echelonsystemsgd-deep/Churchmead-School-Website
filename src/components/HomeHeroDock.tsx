@@ -69,8 +69,8 @@ export function HomeHeroDock() {
             <figure className="border border-hairline bg-white p-2">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-warm">
                 <Image
-                  src="/images/campus-community.jpg"
-                  alt="Headteacher Mr Chris Tomes walking along the tree-lined Churchmead School campus bridge with three smiling students in uniform"
+                  src="/images/campus-learning-1.jpg"
+                  alt="Two Churchmead School students in navy blazers and striped ties standing in front of the Mathematics curriculum map"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-top"
@@ -78,7 +78,7 @@ export function HomeHeroDock() {
                 />
               </div>
               <figcaption className="flex items-center justify-between gap-2 px-2 pt-2.5 pb-1 text-xs text-ink-muted">
-                <span>Headteacher Mr C Tomes with Churchmead students on campus</span>
+                <span>Churchmead students in the Mathematics & Business Centre</span>
                 <span className="shrink-0 font-semibold text-navy">Priory Way, Datchet</span>
               </figcaption>
             </figure>

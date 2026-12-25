@@ -218,28 +218,24 @@ export default function HomePage() {
 
           <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
             {LATEST_NEWS.map((item) => (
-              <article key={item.id} className="flex flex-col border-b border-hairline pb-6 md:border-b-0 md:pb-0">
-                <div className="relative aspect-[16/10] w-full overflow-hidden border border-hairline bg-white">
-                  <Image
-                    src={item.image}
-                    alt={item.imageAlt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover"
-                  />
-                </div>
-                <p className="mt-3 text-xs font-semibold text-ink-muted uppercase">{item.date}</p>
-                <h3 className="mt-1.5 font-serif text-xl font-semibold text-navy">
+              <article
+                key={item.id}
+                className="flex flex-col border-t-2 border-navy/25 pt-5"
+              >
+                <p className="text-xs font-semibold tracking-wide text-crimson uppercase">
+                  {item.date}
+                </p>
+                <h3 className="mt-2 font-serif text-xl leading-snug font-semibold text-navy">
                   <Link href={item.href} className="hover:text-crimson">
                     {item.title}
                   </Link>
                 </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">
                   {item.summary}
                 </p>
                 <Link
                   href={item.href}
-                  className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-navy hover:text-crimson"
+                  className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-navy hover:text-crimson"
                 >
                   <span>Read details</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -264,9 +260,16 @@ export default function HomePage() {
                 Keeping every student safe
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                Every student has the right to feel safe and protected. If you have a concern, speak
-                directly with our Designated Safeguarding Lead, Miss Rachel Jenkins, or call
-                reception.
+                Every student has the right to feel safe and protected. If you have a concern,
+                contact R Jenkins (Assistant Headteacher &amp; DSL) via reception on{" "}
+                <a href={SCHOOL_INFO.phoneHref} className="font-semibold text-navy underline">
+                  {SCHOOL_INFO.phoneDisplay}
+                </a>{" "}
+                or{" "}
+                <a href={SCHOOL_INFO.emailHref} className="font-semibold text-navy underline">
+                  {SCHOOL_INFO.email}
+                </a>
+                .
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link

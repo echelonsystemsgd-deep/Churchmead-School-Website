@@ -5,14 +5,14 @@ import { CRISIS_HELPLINES, ONLINE_SAFETY_RESOURCES, SAFEGUARDING_TEAM, SCHOOL_IN
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Safeguarding & Child Protection (DSL R Jenkins)",
+  title: "Safeguarding & Child Protection (R Jenkins, DSL)",
   description:
-    "Report a safeguarding concern at Churchmead Church of England School. Designated Safeguarding Lead Miss Rachel Jenkins, urgent contact 01753 211330, safeguard@churchmead.org.",
+    "Report a safeguarding concern at Churchmead Church of England School. Contact R Jenkins (Assistant Headteacher & DSL) on 01753 211330 or office@churchmead.org.",
   alternates: { canonical: "/safeguarding" },
   openGraph: {
     title: "Safeguarding & Child Protection | Churchmead Church of England School, Datchet",
     description:
-      "Report a safeguarding concern at Churchmead Church of England School. Designated Safeguarding Lead Miss Rachel Jenkins, urgent contact 01753 211330.",
+      "Report a safeguarding concern at Churchmead Church of England School. Contact R Jenkins (Assistant Headteacher & DSL) on 01753 211330 or office@churchmead.org.",
     url: "/safeguarding",
   },
 };
@@ -35,8 +35,8 @@ export default function SafeguardingPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-parchment/85">
             Every student has the right to feel safe and protected at all times. If you are worried
-            about a child or young person, please contact our Designated Safeguarding Lead
-            immediately.
+            about a child or young person, please contact R Jenkins (Assistant Headteacher &amp;
+            DSL) immediately via reception.
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
@@ -48,11 +48,11 @@ export default function SafeguardingPage() {
               <span>Call School: {SCHOOL_INFO.phoneDisplay}</span>
             </a>
             <a
-              href={SCHOOL_INFO.safeguardingEmailHref}
+              href={SCHOOL_INFO.emailHref}
               className="inline-flex min-h-[48px] items-center gap-2 border border-white/40 bg-white/10 px-5 text-sm font-semibold text-white hover:bg-white/20"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
-              <span>{SCHOOL_INFO.safeguardingEmail}</span>
+              <span>{SCHOOL_INFO.email}</span>
             </a>
             <a
               href="tel:999"
@@ -71,9 +71,10 @@ export default function SafeguardingPage() {
             Designated Safeguarding Team
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-ink-muted">
-            Students can speak to any trusted adult in school, their Tutor, Head of Year, or email{" "}
-            <a href={SCHOOL_INFO.safeguardingEmailHref} className="font-semibold text-navy underline">
-              {SCHOOL_INFO.safeguardingEmail}
+            Students can speak to any trusted adult in school, their Tutor, Head of Year, or
+            contact R Jenkins (Assistant Headteacher &amp; DSL) via{" "}
+            <a href={SCHOOL_INFO.emailHref} className="font-semibold text-navy underline">
+              {SCHOOL_INFO.email}
             </a>
             .
           </p>

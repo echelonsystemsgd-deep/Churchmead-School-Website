@@ -39,37 +39,37 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-hairline bg-parchment/95 backdrop-blur-sm">
       {/* Top civic utility bar */}
       <div className="bg-navy text-parchment">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1.5 text-xs sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1 text-xs sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <a
               href={SCHOOL_INFO.phoneHref}
-              className="inline-flex min-h-[36px] items-center gap-1.5 font-semibold text-parchment hover:text-white"
+              className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap font-semibold text-parchment hover:text-white"
             >
               <Phone className="h-3.5 w-3.5 text-gold-crest" aria-hidden="true" />
               <span>{SCHOOL_INFO.phoneDisplay}</span>
             </a>
             <a
               href={SCHOOL_INFO.emailHref}
-              className="hidden min-h-[36px] items-center text-parchment/85 hover:text-white sm:inline-flex"
+              className="hidden min-h-[44px] items-center whitespace-nowrap text-parchment/85 hover:text-white sm:inline-flex"
             >
               {SCHOOL_INFO.email}
             </a>
             <Link
               href="/safeguarding"
-              className="hidden min-h-[36px] items-center gap-1.5 font-semibold text-white hover:text-gold-crest md:inline-flex"
+              className="hidden min-h-[44px] items-center gap-1.5 whitespace-nowrap font-semibold text-white hover:text-gold-crest md:inline-flex"
             >
               <ShieldAlert className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
               <span>Safeguarding</span>
             </Link>
             <Link
               href="/policies"
-              className="hidden min-h-[36px] items-center text-parchment/85 hover:text-white lg:inline-flex"
+              className="hidden min-h-[44px] items-center whitespace-nowrap text-parchment/85 hover:text-white lg:inline-flex"
             >
               Policies
             </Link>
             <Link
               href="/facilities-hire"
-              className="hidden min-h-[36px] items-center text-parchment/85 hover:text-white lg:inline-flex"
+              className="hidden min-h-[44px] items-center whitespace-nowrap text-parchment/85 hover:text-white lg:inline-flex"
             >
               Facilities Hire
             </Link>
@@ -80,7 +80,7 @@ export function Header() {
               href={SCHOOL_INFO.portals.arbor}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[36px] items-center gap-1 font-medium text-parchment hover:text-white"
+              className="inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap font-medium text-parchment hover:text-white"
             >
               <span>Arbor Portal</span>
               <ExternalLink className="h-3 w-3 opacity-75" aria-hidden="true" />
@@ -89,7 +89,7 @@ export function Header() {
               href={SCHOOL_INFO.portals.office365}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden min-h-[36px] items-center gap-1 text-parchment/85 hover:text-white sm:inline-flex"
+              className="hidden min-h-[44px] items-center gap-1 whitespace-nowrap text-parchment/85 hover:text-white sm:inline-flex"
             >
               <span>Office 365</span>
               <ExternalLink className="h-3 w-3 opacity-75" aria-hidden="true" />
@@ -114,10 +114,10 @@ export function Header() {
             priority
           />
           <div className="leading-tight">
-            <span className="block font-serif text-xl font-semibold tracking-tight text-navy sm:text-2xl">
+            <span className="block whitespace-nowrap font-serif text-xl font-semibold tracking-tight text-navy sm:text-2xl">
               Churchmead School
             </span>
-            <span className="block text-[11px] font-medium tracking-wider text-ink-muted uppercase">
+            <span className="block whitespace-nowrap text-[11px] font-medium tracking-wider text-ink-muted uppercase">
               Church of England · Datchet
             </span>
           </div>

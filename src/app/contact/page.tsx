@@ -81,12 +81,16 @@ export default function ContactPage() {
                   <p className="text-xs font-bold tracking-wider uppercase">Safeguarding Concern</p>
                 </div>
                 <p className="mt-2 text-sm text-ink-muted">
-                  For urgent student safety concerns, ask for our Designated Safeguarding Lead, Miss
-                  Rachel Jenkins, on{" "}
+                  For urgent student safety concerns, ask for R Jenkins (Assistant Headteacher &amp;
+                  DSL) on{" "}
                   <a href={SCHOOL_INFO.phoneHref} className="font-semibold text-navy underline">
                     {SCHOOL_INFO.phoneDisplay}
                   </a>{" "}
-                  or visit the{" "}
+                  or email{" "}
+                  <a href={SCHOOL_INFO.emailHref} className="font-semibold text-navy underline">
+                    {SCHOOL_INFO.email}
+                  </a>
+                  , or visit the{" "}
                   <Link href="/safeguarding" className="font-semibold text-crimson underline">
                     Safeguarding Hub
                   </Link>

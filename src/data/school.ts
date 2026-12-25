@@ -37,9 +37,6 @@ export const SCHOOL_INFO = {
   emailHref: "mailto:office@churchmead.org",
   admissionsEmail: "admissions@churchmead.org",
   admissionsEmailHref: "mailto:admissions@churchmead.org",
-  safeguardingEmail: "safeguard@churchmead.org",
-  safeguardingEmailHref: "mailto:safeguard@churchmead.org",
-  dslEmail: "rjenkins@churchmead.org",
   portals: {
     arbor: "https://churchmead.uk.arbor.sc/",
     office365:
@@ -78,10 +75,10 @@ export const KEY_STAFF: StaffMember[] = [
     email: "office@churchmead.org",
   },
   {
-    name: "Miss R Jenkins",
+    name: "R Jenkins",
     role: "Assistant Headteacher & Designated Safeguarding Lead (DSL)",
     department: "Safeguarding & Pastoral",
-    email: "rjenkins@churchmead.org",
+    email: "office@churchmead.org",
   },
   {
     name: "Mrs D Cranmer",
@@ -111,29 +108,29 @@ export const KEY_STAFF: StaffMember[] = [
 
 export const SAFEGUARDING_TEAM = [
   {
-    name: "Miss Rachel Jenkins",
-    role: "Designated Safeguarding Lead (DSL)",
-    email: "rjenkins@churchmead.org",
+    name: "R Jenkins",
+    role: "Assistant Headteacher & Designated Safeguarding Lead (DSL)",
+    email: "office@churchmead.org",
   },
   {
-    name: "Mr Chris Tomes",
+    name: "Mr C Tomes",
     role: "Headteacher & Deputy Designated Safeguarding Officer",
     email: "office@churchmead.org",
   },
   {
     name: "Mrs Rita Matharoo",
     role: "Deputy Designated Safeguarding Officer",
-    email: "safeguard@churchmead.org",
+    email: "office@churchmead.org",
   },
   {
     name: "Miss Annabelle Gates",
     role: "Deputy Designated Safeguarding Officer",
-    email: "safeguard@churchmead.org",
+    email: "office@churchmead.org",
   },
   {
     name: "Mrs Laura Swain",
     role: "Deputy Designated Safeguarding Officer",
-    email: "safeguard@churchmead.org",
+    email: "office@churchmead.org",
   },
 ];
 
@@ -896,9 +893,9 @@ export const GLOBAL_SEARCH_INDEX: SearchIndexItem[] = [
   },
   {
     id: "act-safeguarding",
-    title: "Safeguarding & Designated Safeguarding Lead (Miss R Jenkins)",
+    title: "Safeguarding · R Jenkins (Assistant Headteacher & DSL)",
     category: "Safeguarding",
-    description: "Report a concern to DSL Miss Rachel Jenkins, call 01753 211330, or email safeguard@churchmead.org.",
+    description: "Report a concern to R Jenkins (Assistant Headteacher & DSL), call 01753 211330, or email office@churchmead.org.",
     href: "/safeguarding",
     keywords: ["dsl", "jenkins", "bullying", "welfare", "childline", "safety", "concern"],
   },

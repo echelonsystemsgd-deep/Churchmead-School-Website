@@ -162,7 +162,7 @@ export function ConciergeDrawer({
                   <p className="mt-2 text-sm leading-relaxed text-ink">{msg.text}</p>
                   <div className="mt-3 space-y-2 border-t border-hairline pt-3 text-sm">
                     <p className="font-semibold text-navy">
-                      Designated Safeguarding Lead (DSL): Miss Rachel Jenkins
+                      R Jenkins (Assistant Headteacher &amp; DSL)
                     </p>
                     <a
                       href={SCHOOL_INFO.phoneHref}
@@ -180,13 +180,6 @@ export function ConciergeDrawer({
                     >
                       <Mail className="h-4 w-4 text-crimson" aria-hidden="true" />
                       <span>{SCHOOL_INFO.email}</span>
-                    </a>
-                    <a
-                      href={SCHOOL_INFO.safeguardingEmailHref}
-                      className="flex min-h-[44px] items-center gap-2 border border-hairline bg-parchment px-3.5 font-medium text-navy hover:border-navy"
-                    >
-                      <Mail className="h-4 w-4 text-crimson" aria-hidden="true" />
-                      <span>{SCHOOL_INFO.safeguardingEmail}</span>
                     </a>
                     <div className="grid grid-cols-2 gap-2 pt-1">
                       <a
