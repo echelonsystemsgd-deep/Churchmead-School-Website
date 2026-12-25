@@ -93,10 +93,12 @@ export function ConciergeDrawer({
   }
 
   useEffect(() => {
-    if (open && prefill) {
-      sendQuery(prefill);
+    if (!open || !prefill) return;
+    const timer = window.setTimeout(() => {
+      void sendQuery(prefill);
       onClearPrefill();
-    }
+    }, 0);
+    return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, prefill]);
 

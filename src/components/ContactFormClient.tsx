@@ -28,12 +28,14 @@ export function ContactFormClient() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const req = params.get("request");
-    if (req) {
+    if (!req) return;
+    const timer = window.setTimeout(() => {
       setMessage(`Please send me a copy of: ${req}`);
       if (req.toLowerCase().includes("prospectus")) {
         setTopic(ENQUIRY_TOPICS[1]);
       }
-    }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   async function handleSubmit(e: React.FormEvent) {
