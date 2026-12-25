@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CurriculumExplorerClient } from "@/components/CurriculumExplorerClient";
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
+import { CURRICULUM_ENRICHMENT, SCHOOL_INFO } from "@/data/school";
 
 export const metadata: Metadata = {
   title: "KS3, GCSE & A-Level Curriculum Explorer",
@@ -106,6 +107,37 @@ export default function CurriculumPage() {
                 />
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Careers, SMSC, Extra-Curricular & Remote Education */}
+      <section id="enrichment" className="border-t border-hairline bg-parchment py-12 md:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-semibold tracking-widest text-crimson uppercase">
+            Beyond the Classroom
+          </p>
+          <h2 className="mt-1.5 font-serif text-3xl font-semibold text-navy">
+            Careers, SMSC, Extra-Curricular & Remote Learning
+          </h2>
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {CURRICULUM_ENRICHMENT.map((item) => (
+              <div key={item.title} className="border border-hairline bg-white p-6">
+                <h3 className="font-serif text-xl font-semibold text-navy">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.summary}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6">
+            <a
+              href={SCHOOL_INFO.portals.office365}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[46px] items-center gap-2 border border-navy bg-white px-5 text-sm font-semibold text-navy hover:bg-navy hover:text-white"
+            >
+              <span>Student Remote Learning (Office 365)</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>

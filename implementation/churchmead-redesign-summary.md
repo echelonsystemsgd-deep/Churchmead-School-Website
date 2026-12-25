@@ -36,13 +36,19 @@
 | :--- | :--- |
 | `/` | 3-Second Editorial Split Hero, Dual-Audience Quick Action Dock (Current vs Prospective Families), Deep Oxford Navy Ethos Band, Headteacher Welcome, Term 3 Events Strip with `.ics` export, Latest News, Safeguarding & Facility Hire civic split. |
 | `/admissions` | Year 7 (120 places, 31 Oct closing, RBWM & Slough) & Sixth Form overview, 3-step interactive Tour Booking flow with `.ics` download (`src/components/TourBookingWidget.tsx`), and full Uniform & PE Kit guide. |
+| `/sixth-form` | Dedicated Sixth Form hub showcasing A-Level and BTEC Level 3 subject pathways and Sixth Form tour booking. |
+| `/parents` | Parents & Carers Hub with Arbor Portal, Office 365 SSO, Morning Absence link, School Buses & Transport Links (Iver, Langley, Colnbrook, Wraysbury No. 10 & No. 14, Slough No. 5, Datchet rail), Canteen Menu & Arbor Pay, Free School Meals, Recent Newsletters, Medical/Immunisation, Feeder Schools, and Churchmead PTA. |
 | `/parents/report-absence` | Dedicated 4-field mobile-first Morning Absence Reporter (`src/components/AbsenceReporterForm.tsx`) + 1-tap `tel:01753211330` (also accessible via modal from any page). |
 | `/term-dates` | Filterable 2026/27 Events Calendar (`All`, `Term Dates`, `Trips`, `Parents`, `Exams`) with per-event `.ics` calendar export (`src/lib/ics.ts`), 6-term schedule, and Times of the School Day. |
-| `/curriculum` | Filterable KS3 / GCSE / Sixth Form Subject Explorer (`src/components/CurriculumExplorerClient.tsx`) with interactive detail drawers and SEND provision overview. |
+| `/curriculum` | Filterable KS3 / GCSE / Sixth Form Subject Explorer (`src/components/CurriculumExplorerClient.tsx`) with detail drawers, SEND provision overview, plus Careers Programme (Baker Clause), SMSC & Religious Life, Extra-Curricular Activities, and Remote Education (Office 365). |
 | `/facilities-hire` | Interactive space selector (Sports Hall, Outdoor Pitches, Assembly Hall, Classrooms), editable guide hourly rate calculator, and 3-field enquiry form routed to Heidi David. |
-| `/safeguarding` | Statutory Safeguarding Hub featuring DSL Miss Rachel Jenkins, Deputy DSOs, `safeguard@churchmead.org`, and clickable out-of-hours crisis helplines (999, Childline 0800 1111, CAMHS, Samaritans, YoungMinds). |
-| `/policies` | Searchable, category-filterable directory of 18 verified DfE/Ofsted statutory policies (`src/components/PoliciesDirectoryClient.tsx`). |
-| `/contact` | Bug-free mobile-first 4-field enquiry form (`src/components/ContactFormClient.tsx`), clickable reception phone/email, and verified Key Staff directory. |
+| `/safeguarding` | Statutory Safeguarding Hub featuring DSL Miss Rachel Jenkins, Deputy DSOs, `safeguard@churchmead.org`, clickable out-of-hours crisis helplines (999, Childline 0800 1111, CAMHS, Samaritans, YoungMinds), and Online Safety / E-Safety resources (CEOP Education, Internet Matters, Childnet, Breck Foundation). |
+| `/policies` | Statutory DfE/Ofsted/SIAMS compliance hub (Ofsted, SIAMS, Pupil Premium, DfE Financial Benchmarking, Governing Body & Governor Vacancies, School Development Plan) plus searchable directory of 18 verified policies (`src/components/PoliciesDirectoryClient.tsx`). |
+| `/contact` | Bug-free mobile-first 4-field enquiry form (`src/components/ContactFormClient.tsx`), clickable reception phone/email, verified Key Staff directory, and Job Vacancies & Governor Recruitment section. |
+
+### Top-Level Navigation & Global Search Parity
+- `Header.tsx` surfaces all 9 primary hubs cleanly on a single desktop line (`Admissions`, `Sixth Form`, `Parents`, `Term Dates`, `Curriculum`, `Safeguarding`, `Policies`, `Facilities`, `Contact`) alongside `Cmd+K` Global Search and the School Assistant.
+- `Cmd+K` Global Search indexes Transport Links, Canteen & Free School Meals, Newsletters/PTA, Online Safety, Ofsted/SIAMS/Pupil Premium/Finance, Careers/Extra-Curricular, and Job Vacancies alongside all subjects, events, staff, and policies.
 
 ### Modular API Routes (Ready for n8n / Supabase Integration)
 - `POST /api/concierge` — Policy-grounded assistant (`src/lib/concierge.ts`) with hard-coded Safeguarding Guardrail bypassing AI on `safeguarding`, `bullying`, `abuse`, `harm`, `unsafe`, `emergency`, etc.

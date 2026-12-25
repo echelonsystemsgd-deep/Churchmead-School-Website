@@ -128,6 +128,36 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      {/* Job Vacancies & Governor Recruitment */}
+      <section id="vacancies" className="border-t border-hairline bg-parchment py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 border border-hairline bg-white p-6 sm:p-8 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-widest text-emerald-crest uppercase">
+                Work With Us · Recruitment & Governance
+              </p>
+              <h2 className="mt-1.5 font-serif text-2xl font-semibold text-navy sm:text-3xl">
+                Job Vacancies & Governor Opportunities
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                We welcome applications from committed teachers, support staff, and community
+                governors who share our ethos. Churchmead School is committed to safeguarding and
+                promoting the welfare of children; all appointments are subject to enhanced DBS
+                checks.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <a
+                href={`mailto:${SCHOOL_INFO.email}?subject=Job%20Vacancies%20Enquiry`}
+                className="inline-flex min-h-[46px] items-center bg-navy px-5 text-sm font-semibold text-white hover:bg-navy-soft"
+              >
+                Enquire About Vacancies
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

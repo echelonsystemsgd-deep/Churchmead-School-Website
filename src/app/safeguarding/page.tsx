@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ShieldAlert, Phone, Mail, ArrowRight } from "lucide-react";
-import { CRISIS_HELPLINES, SAFEGUARDING_TEAM, SCHOOL_INFO } from "@/data/school";
+import { ShieldAlert, Phone, Mail, ArrowRight, ExternalLink, GlobeLock } from "lucide-react";
+import { CRISIS_HELPLINES, ONLINE_SAFETY_RESOURCES, SAFEGUARDING_TEAM, SCHOOL_INFO } from "@/data/school";
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -143,6 +143,45 @@ export default function SafeguardingPage() {
               <span>View Child Protection Policy & KCSIE</span>
               <ArrowRight className="h-4 w-4 text-gold-crest" aria-hidden="true" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Online Safety & Student Wellbeing */}
+      <section id="online-safety" className="bg-parchment py-12 md:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 text-emerald-crest">
+            <GlobeLock className="h-5 w-5" aria-hidden="true" />
+            <p className="text-xs font-bold tracking-wider uppercase">
+              Online Safety (E-Safety) & Exam Wellbeing
+            </p>
+          </div>
+          <h2 className="mt-1.5 font-serif text-3xl font-semibold text-navy">
+            Supporting young people online and during exams
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+            We teach responsible digital citizenship across the curriculum and work closely with
+            families on e-safety, exam stress support, and pastoral wellbeing.
+          </p>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {ONLINE_SAFETY_RESOURCES.map((res) => (
+              <a
+                key={res.name}
+                href={res.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col justify-between border border-hairline bg-white p-5 transition-colors hover:border-navy"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-serif text-lg font-semibold text-navy">{res.name}</h3>
+                    <ExternalLink className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+                  </div>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{res.summary}</p>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </section>

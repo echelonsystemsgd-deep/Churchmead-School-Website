@@ -918,6 +918,62 @@ export const GLOBAL_SEARCH_INDEX: SearchIndexItem[] = [
     href: "/contact",
     keywords: ["phone", "telephone", "email", "address", "postcode", "map", "reception"],
   },
+  {
+    id: "act-transport",
+    title: "School Buses & Transport Links (Datchet, Slough, Wraysbury, Iver)",
+    category: "Quick Action",
+    description: "Iver, Langley, Colnbrook, Wraysbury No. 10 & No. 14, Slough No. 5 buses, and Datchet station.",
+    href: "/parents#transport",
+    keywords: ["bus", "transport", "train", "datchet", "slough", "wraysbury", "iver", "langley", "colnbrook"],
+  },
+  {
+    id: "act-canteen-fsm",
+    title: "Canteen Menu, Arbor Pay & Free School Meals",
+    category: "Quick Action",
+    description: "Dining room meal arrangements, Arbor Pay top-ups, and Free School Meals eligibility.",
+    href: "/parents#canteen",
+    keywords: ["canteen", "lunch", "food", "menu", "free school meals", "fsm", "arbor pay"],
+  },
+  {
+    id: "act-newsletters",
+    title: "School Newsletters, Letters Home & PTA",
+    category: "Quick Action",
+    description: "Termly newsletters, medical and immunisation guidance, feeder schools, and Churchmead PTA.",
+    href: "/parents#newsletters",
+    keywords: ["newsletter", "letters", "pta", "easyfundraising", "medical", "immunisation", "feeder"],
+  },
+  {
+    id: "act-online-safety",
+    title: "Online Safety (E-Safety) & Student Wellbeing",
+    category: "Safeguarding",
+    description: "CEOP Education, Thinkuknow, Internet Matters, Childnet, Breck Foundation, and exam support.",
+    href: "/safeguarding#online-safety",
+    keywords: ["e-safety", "online safety", "ceop", "thinkuknow", "internet", "wellbeing", "exam support"],
+  },
+  {
+    id: "act-statutory-ofsted",
+    title: "Ofsted, SIAMS, Pupil Premium & Financial Information",
+    category: "Policies",
+    description: "Statutory inspection reports, Pupil Premium strategy, DfE financial benchmarking, and Governing Body.",
+    href: "/policies#statutory-compliance",
+    keywords: ["ofsted", "siams", "pupil premium", "finance", "governors", "governing body", "benchmarking"],
+  },
+  {
+    id: "act-careers",
+    title: "Careers Programme (Baker Clause), Extra-Curricular & Remote Learning",
+    category: "Curriculum",
+    description: "Careers Fair, Provider Access guidance, after-school clubs, SMSC, and working at home resources.",
+    href: "/curriculum#enrichment",
+    keywords: ["careers", "baker clause", "clubs", "extra curricular", "smsc", "remote", "homework"],
+  },
+  {
+    id: "act-vacancies",
+    title: "Job Vacancies & Governor Recruitment",
+    category: "Key Staff",
+    description: "Teaching, support staff, and governing body opportunities at Churchmead School.",
+    href: "/contact#vacancies",
+    keywords: ["jobs", "vacancies", "careers", "recruitment", "governor vacancies", "work with us"],
+  },
   ...SCHOOL_EVENTS_2027.map((ev) => ({
     id: `ev-${ev.id}`,
     title: `${ev.title} (${ev.dateLabel})`,
@@ -951,3 +1007,139 @@ export const GLOBAL_SEARCH_INDEX: SearchIndexItem[] = [
     keywords: ["staff", "teacher", st.role.toLowerCase(), st.department.toLowerCase()],
   })),
 ];
+
+export const TRANSPORT_ROUTES = [
+  {
+    route: "Iver, Langley & Colnbrook School Buses",
+    detail: "Dedicated morning and afternoon bus services serving families across Iver, Langley, and Colnbrook.",
+  },
+  {
+    route: "Wraysbury Village (Number 14 · Coppermill Road)",
+    detail: "Direct local route serving Wraysbury Village and Coppermill Road.",
+  },
+  {
+    route: "Main Wraysbury (Number 10) & Slough (Number 5)",
+    detail: "Regular public bus services connecting Main Wraysbury and central Slough with Datchet.",
+  },
+  {
+    route: "Datchet Railway Station",
+    detail: "South Western Railway line (Windsor & Eton Riverside to London Waterloo) within walking distance of Priory Way.",
+  },
+];
+
+export const RECENT_NEWSLETTERS = [
+  { issue: "December 2026 Newsletter", note: "End of Term 2 edition (7.55 MB PDF)" },
+  { issue: "October 2026 Newsletter", note: "End of Term 1 edition (6.61 MB PDF)" },
+  { issue: "July 2026 Newsletter", note: "Summer term roundup (15.24 MB PDF)" },
+  { issue: "May 2026 Newsletter", note: "Term 5 update (9.05 MB PDF)" },
+];
+
+export const ONLINE_SAFETY_RESOURCES = [
+  {
+    name: "CEOP Education (Thinkuknow)",
+    href: "https://www.ceopeducation.co.uk/",
+    summary: "National Crime Agency online safety advice and reporting for parents and young people.",
+  },
+  {
+    name: "Internet Matters",
+    href: "https://www.internetmatters.org/",
+    summary: "Step-by-step parental control guides for phones, consoles, and social apps.",
+  },
+  {
+    name: "Childnet",
+    href: "https://www.childnet.com/",
+    summary: "Practical conversation starters and family agreements for safe internet use.",
+  },
+  {
+    name: "Breck Foundation",
+    href: "https://www.breckfoundation.org/",
+    summary: "Online grooming awareness and safer gaming guidance for students and families.",
+  },
+];
+
+export const STATUTORY_COMPLIANCE_ITEMS = [
+  {
+    id: "ofsted",
+    label: "Ofsted Inspection",
+    title: "Ofsted School Inspection Report",
+    detail:
+      "Official Ofsted inspection reports and Parent View link. [Editable: connect latest published Ofsted report URL without altering wording.]",
+    actionLabel: "Visit Ofsted Reports Portal",
+    href: "https://reports.ofsted.gov.uk/",
+    external: true,
+  },
+  {
+    id: "siams",
+    label: "Church School Inspection",
+    title: "SIAMS Inspection Report",
+    detail:
+      "Statutory Inspection of Anglican and Methodist Schools (SIAMS) evaluating our Church of England vision and Christian distinctiveness. [Editable: link latest SIAMS PDF.]",
+    actionLabel: "Request SIAMS Copy",
+    href: "mailto:office@churchmead.org?subject=SIAMS%20Inspection%20Report%20Request",
+    external: false,
+  },
+  {
+    id: "pupil-premium",
+    label: "DfE Statutory Funding",
+    title: "Pupil Premium Strategy Statement",
+    detail:
+      "Annual review of how Pupil Premium funding narrows attainment gaps and funds targeted academic, pastoral, and enrichment support. [Editable: attach current 2026/27 strategy PDF.]",
+    actionLabel: "Request Strategy Statement",
+    href: "mailto:office@churchmead.org?subject=Pupil%20Premium%20Strategy%20Request",
+    external: false,
+  },
+  {
+    id: "financial-info",
+    label: "Financial Transparency",
+    title: "Financial Information & DfE Benchmarking",
+    detail:
+      "Schools Financial Benchmarking Service comparison and statutory disclosure of any employees with gross annual salary over £100,000. [Editable: link school URN benchmarking page.]",
+    actionLabel: "DfE Financial Benchmarking",
+    href: "https://financial-benchmarking-and-insights-tool.education.gov.uk/",
+    external: true,
+  },
+  {
+    id: "governance",
+    label: "Governing Body",
+    title: "Governing Body & Governor Vacancies",
+    detail:
+      "Chaired by Mrs D Cranmer. Details of governor attendance, register of business interests, and current parent or community governor vacancies.",
+    actionLabel: "Enquire About Governance",
+    href: "/contact",
+    external: false,
+  },
+  {
+    id: "sdp",
+    label: "School Improvement",
+    title: "School Development Plan & Priorities",
+    detail:
+      "Key academic, pastoral, and community priorities for the 2026/2027 academic year. [Editable: link current priorities summary.]",
+    actionLabel: "Request Summary",
+    href: "mailto:office@churchmead.org?subject=School%20Development%20Plan%20Request",
+    external: false,
+  },
+];
+
+export const CURRICULUM_ENRICHMENT = [
+  {
+    title: "Careers Programme & Baker Clause",
+    summary:
+      "Structured careers education from Year 7 to Year 13 including our annual Careers Fair, National Apprenticeships Week, and Provider Access for colleges and apprenticeship providers.",
+  },
+  {
+    title: "SMSC & Religious Life",
+    summary:
+      "Spiritual, Moral, Social, and Cultural development rooted in our Church of England ethos, annual services at St Mary's Church in Datchet, and inclusive respect for all faiths.",
+  },
+  {
+    title: "Extra-Curricular Activities",
+    summary:
+      "After-school sports, Eco Club, EBE Baking Club, school drama productions, music ensembles, and subject revision sessions starting at 3:00pm.",
+  },
+  {
+    title: "Remote Education & Working at Home",
+    summary:
+      "Continuous access to lesson resources, homework, and independent study materials via Office 365 SSO and Microsoft Teams.",
+  },
+];
+

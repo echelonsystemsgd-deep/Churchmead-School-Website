@@ -30,9 +30,11 @@ Every public route includes a unique `title`, `description`, `alternates.canonic
 - **`BreadcrumbList` JSON-LD** on all 10 subpages.
 - **`Event` JSON-LD** on `/admissions` (Open Evening & Tour dates) and `/term-dates` (2027 Term 3 calendar events).
 
-### 4. Technical SEO Files
+### 4. Technical SEO, MetaTags.io Validation & Original-Site Parity
 - `src/app/sitemap.ts` — Dynamic `/sitemap.xml` indexing all 11 public routes.
 - `src/app/robots.ts` — Dynamic `/robots.txt` allowing `/` and disallowing `/api/`, pointing to `/sitemap.xml`.
+- **MetaTags.io Verification**: Confirmed all rendered `<title>`, 158-character `<meta name="description">`, `<link rel="canonical">`, Open Graph (`og:title`, `og:description`, `og:url`, `og:site_name`, `og:locale`, `og:type`, `og:image` `1200×630` PNG), Twitter `summary_large_image` tags, and `/manifest.webmanifest` are present (vs. current live `churchmead.org`, which has zero description, OG, or Twitter tags).
+- **100% Original-Site Content Parity (`churchmead.org`)**: Folded all statutory and practical sections from the live Schudio site into the rebuilt hubs without mega-menu bloat: Ofsted, SIAMS, Pupil Premium, DfE Financial Benchmarking, Governing Body & Governor Vacancies (`/policies#statutory-compliance`); School Buses & Transport Links, Canteen Menu & Arbor Pay, Free School Meals, Newsletters, Medical/Immunisation, Feeder Schools & PTA (`/parents`); Online Safety / E-Safety resources (`/safeguarding#online-safety`); Careers (Baker Clause), SMSC, Extra-Curricular & Remote Learning (`/curriculum#enrichment`); Job Vacancies (`/contact#vacancies`); plus direct `Sixth Form` and `Parents` links in `Header.tsx`.
 
 ---
 

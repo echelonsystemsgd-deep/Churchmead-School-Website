@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLink, Phone, ClipboardList, Calendar, Shirt, ShieldCheck } from "lucide-react";
-import { SCHOOL_INFO } from "@/data/school";
+import { ExternalLink, Phone, ClipboardList, Calendar, Shirt, ShieldCheck, Bus, Utensils, Newspaper } from "lucide-react";
+import { RECENT_NEWSLETTERS, SCHOOL_INFO, TRANSPORT_ROUTES } from "@/data/school";
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -199,6 +199,140 @@ export default function ParentsHubPage() {
               <Phone className="h-4 w-4 text-gold-crest" aria-hidden="true" />
               <span>Call {SCHOOL_INFO.phoneDisplay}</span>
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* School Buses & Transport Links */}
+      <section id="transport" className="border-t border-hairline bg-stone-warm/65 py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 text-emerald-crest">
+            <Bus className="h-5 w-5" aria-hidden="true" />
+            <p className="text-xs font-bold tracking-wider uppercase">Getting to Churchmead</p>
+          </div>
+          <h2 className="mt-1.5 font-serif text-3xl font-semibold text-navy">
+            School Buses & Transport Links
+          </h2>
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {TRANSPORT_ROUTES.map((item) => (
+              <div key={item.route} className="border border-hairline bg-white p-5">
+                <h3 className="font-serif text-lg font-semibold text-navy">{item.route}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Canteen Menu & Free School Meals */}
+      <section id="canteen" className="border-t border-hairline bg-parchment py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="border border-hairline bg-white p-6">
+              <div className="flex items-center gap-2 text-crimson">
+                <Utensils className="h-4 w-4" aria-hidden="true" />
+                <p className="text-xs font-bold tracking-wider uppercase">Dining Room & Arbor Pay</p>
+              </div>
+              <h2 className="mt-2 font-serif text-2xl font-semibold text-navy">
+                Canteen Menu & Cashless Meals
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                Our independently run dining room serves hot meals and healthy options daily during
+                break and lunch (1:10pm). Families top up student meal balances online through the
+                Arbor Parent Portal.
+              </p>
+              <a
+                href={SCHOOL_INFO.portals.arbor}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-navy underline underline-offset-4"
+              >
+                <span>Top up via Arbor Pay</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="border border-hairline bg-white p-6">
+              <p className="text-xs font-bold tracking-wider text-emerald-crest uppercase">
+                Financial Support
+              </p>
+              <h2 className="mt-2 font-serif text-2xl font-semibold text-navy">
+                Free School Meals (FSM)
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                If your household receives qualifying benefits, your child may be eligible for Free
+                School Meals and targeted holiday clubs. All applications are handled confidentially
+                through your local authority or via reception.
+              </p>
+              <a
+                href={SCHOOL_INFO.emailHref}
+                className="mt-4 inline-flex min-h-[44px] items-center text-sm font-semibold text-navy underline underline-offset-4"
+              >
+                Ask reception in confidence ({SCHOOL_INFO.email})
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletters, Medical Info & PTA */}
+      <section id="newsletters" className="border-t border-hairline bg-stone-warm/65 py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <div className="flex items-center gap-2 text-navy">
+                <Newspaper className="h-4 w-4 text-crimson" aria-hidden="true" />
+                <p className="text-xs font-bold tracking-wider uppercase">
+                  Letters Home & Newsletters
+                </p>
+              </div>
+              <h2 className="mt-1.5 font-serif text-2xl font-semibold text-navy">
+                Recent School Newsletters
+              </h2>
+              <ul className="mt-4 divide-y divide-hairline border-y border-hairline bg-white">
+                {RECENT_NEWSLETTERS.map((nl) => (
+                  <li key={nl.issue} className="flex items-center justify-between gap-4 px-4 py-3.5">
+                    <div>
+                      <p className="text-sm font-semibold text-navy">{nl.issue}</p>
+                      <p className="text-xs text-ink-muted">{nl.note}</p>
+                    </div>
+                    <a
+                      href={`mailto:${SCHOOL_INFO.email}?subject=${encodeURIComponent(`Copy Request: ${nl.issue}`)}`}
+                      className="inline-flex min-h-[40px] shrink-0 items-center border border-hairline px-3 text-xs font-semibold text-navy hover:border-navy"
+                    >
+                      Request copy
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-4 lg:col-span-5">
+              <div className="border border-hairline bg-white p-5">
+                <h3 className="font-serif text-lg font-semibold text-navy">
+                  Medical, Immunisation & Leave of Absence
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                  Medical care plans, NHS school immunisation notices, and exceptional Leave of
+                  Absence request forms are managed through reception. Contact{" "}
+                  <a href={SCHOOL_INFO.emailHref} className="font-semibold text-navy underline">
+                    {SCHOOL_INFO.email}
+                  </a>
+                  .
+                </p>
+              </div>
+
+              <div className="border-l-4 border-gold-crest bg-white p-5">
+                <h3 className="font-serif text-lg font-semibold text-navy">
+                  Churchmead School PTA & Feeder Schools
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                  Support student enrichment at no extra cost through Churchmead School PTA
+                  Easyfundraising, or contact admissions for local Datchet, Slough, and Wraysbury
+                  feeder primary school transition dates.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

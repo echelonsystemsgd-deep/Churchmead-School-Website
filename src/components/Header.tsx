@@ -10,11 +10,13 @@ import { useSiteUI } from "@/components/SiteProvider";
 
 const NAV_LINKS = [
   { label: "Admissions", href: "/admissions" },
+  { label: "Sixth Form", href: "/sixth-form" },
+  { label: "Parents", href: "/parents" },
   { label: "Term Dates", href: "/term-dates" },
   { label: "Curriculum", href: "/curriculum" },
-  { label: "Facilities Hire", href: "/facilities-hire" },
   { label: "Safeguarding", href: "/safeguarding" },
   { label: "Policies", href: "/policies" },
+  { label: "Facilities", href: "/facilities-hire" },
   { label: "Contact", href: "/contact" },
 ];
 
